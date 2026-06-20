@@ -7,6 +7,7 @@
   <meta name="description"
     content="TRAVELIN - Platform travel agency premium Indonesia. Temukan paket wisata terbaik dengan harga terjangkau ke destinasi impian Anda.">
   <title>TRAVELIN — Jelajahi Dunia Bersama Kami</title>
+  <link rel="preload" as="image" href="images/hero.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -30,7 +31,7 @@
         <a href="#deals" class="nav-link" data-section="deals">Tour Packages</a>
         <a href="#deals" class="nav-link" data-section="features">Promo</a>
         <a href="#testimonials" class="nav-link" data-section="testimonials">Testimonials</a>
-        <a href="#features" class="nav-link" data-section="footer">About Us</a>
+        <a href="#aboutUs" class="nav-link" data-section="aboutUs">About Us</a>
 
         <!-- Mobile Auth Buttons -->
         <div class="nav-auth-mobile" id="authButtons">
@@ -59,8 +60,16 @@
 
   <!-- ========== Section 2: Hero Section & Search Widget ========== -->
   <section class="hero" id="hero">
-    <div class="hero-bg">
-      <img src="images/hero.png" alt="Beautiful tropical beach destination" loading="eager">
+    <div class="hero-carousel">
+      <div class="carousel-slide active">
+        <img src="images/hero.png" alt="Beautiful tropical beach destination" loading="eager">
+      </div>
+      <div class="carousel-slide">
+        <img src="images/bali.png" alt="Paradise Bali Destination" loading="lazy">
+      </div>
+      <div class="carousel-slide">
+        <img src="images/raja-ampat.png" alt="Raja Ampat Island" loading="lazy">
+      </div>
     </div>
     <div class="hero-overlay"></div>
 
@@ -118,6 +127,13 @@
             Cari
           </button>
         </form>
+      </div>
+
+      <!-- Carousel Dots -->
+      <div class="carousel-dots" id="heroCarouselDots">
+        <span class="carousel-dot active" data-slide="0"></span>
+        <span class="carousel-dot" data-slide="1"></span>
+        <span class="carousel-dot" data-slide="2"></span>
       </div>
 
       <!-- Hero Stats -->
@@ -353,6 +369,49 @@
     </div>
   </section>
 
+  <!-- ========== Section: About Us ========== -->
+  <section class="about-us" id="aboutUs">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Visual Column -->
+        <div class="about-visual reveal">
+          <img src="images/about-office.png" alt="TRAVELIN Premium Office" loading="lazy">
+        </div>
+        <!-- Content Column -->
+        <div class="about-content reveal">
+          <span class="section-label">Tentang Kami</span>
+          <h2 class="section-title">Mitra Perjalanan Terpercaya Anda</h2>
+          <p class="about-lead">TRAVELIN adalah platform travel agency modern terdepan yang dirancang untuk mewujudkan impian perjalanan nusantara Anda dengan sentuhan kemewahan dan keandalan tinggi.</p>
+          <p class="about-description">Sejak didirikan, kami telah berkomitmen untuk menghadirkan pengalaman liburan yang berkesan bagi ribuan pelanggan melalui perencanaan rute yang matang, akomodasi hotel bintang lima pilihan, dan pemandu lokal profesional bersertifikat.</p>
+          
+          <div class="about-milestones">
+            <div class="milestone-item">
+              <i class="fas fa-award"></i>
+              <div>
+                <h4>5+ Tahun Pengalaman</h4>
+                <p>Melayani perjalanan domestik & internasional dengan dedikasi penuh.</p>
+              </div>
+            </div>
+            <div class="milestone-item">
+              <i class="fas fa-users"></i>
+              <div>
+                <h4>25.000+ Pelanggan Puas</h4>
+                <p>Tingkat retensi pelanggan tinggi berkat layanan yang tulus.</p>
+              </div>
+            </div>
+            <div class="milestone-item">
+              <i class="fas fa-map-marked-alt"></i>
+              <div>
+                <h4>1.500+ Paket Destinasi</h4>
+                <p>Pilihan paket wisata terlengkap yang dirancang secara detail.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== Section 5: Customer Testimonials ========== -->
   <section class="testimonials" id="testimonials">
     <div class="container text-center">
@@ -527,7 +586,7 @@
             <a href="#deals">Tour Packages</a>
             <a href="#features">Promo</a>
             <a href="#testimonials">Testimonials</a>
-            <a href="#footer">About Us</a>
+            <a href="#aboutUs">About Us</a>
           </div>
         </div>
 
@@ -576,6 +635,80 @@
       </div>
     </div>
   </footer>
+
+  <!-- ========== Section: QRIS Payment Simulation Modal ========== -->
+  <div class="payment-modal-overlay" id="paymentModalOverlay">
+    <div class="payment-modal-card">
+      <button class="payment-modal-close" id="btnClosePaymentModal" aria-label="Tutup modal">&times;</button>
+      
+      <!-- Screen 1: Scan QR Code -->
+      <div id="paymentScreenPending" class="payment-screen active">
+        <div class="payment-modal-header">
+          <i class="fas fa-qrcode"></i>
+          <h3>Simulasi Pembayaran QRIS</h3>
+          <p>Scan kode QR untuk menyelesaikan pemesanan Anda</p>
+        </div>
+        
+        <div class="payment-modal-body">
+          <div class="payment-deal-summary">
+            <h4 id="paymentDealTitle">Paradise Bali Tour 4D3N</h4>
+            <div class="payment-deal-price" id="paymentDealPrice">Rp 3.850.000</div>
+          </div>
+          
+          <div class="payment-qr-container">
+            <img id="paymentQrImage" src="" alt="QRIS Code">
+            <div class="payment-qr-logo">
+              <span class="qris-text">QRIS</span>
+            </div>
+          </div>
+          
+          <div class="payment-timer">
+            <span>Selesaikan pembayaran dalam:</span>
+            <div class="timer-countdown" id="paymentTimerCountdown">15:00</div>
+          </div>
+          
+          <p class="payment-instructions">Buka aplikasi e-wallet Anda (GoPay, OVO, Dana, LinkAja) atau Mobile Banking, pilih menu Scan/Bayar, lalu arahkan kamera ke kode QR di atas.</p>
+        </div>
+        
+        <div class="payment-modal-footer">
+          <button type="button" class="btn-pay-submit" id="btnConfirmPayment">Saya Sudah Membayar</button>
+          <button type="button" class="btn-pay-cancel" id="btnCancelPayment">Batalkan Transaksi</button>
+        </div>
+      </div>
+      
+      <!-- Screen 2: Success State -->
+      <div id="paymentScreenSuccess" class="payment-screen">
+        <div class="payment-success-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>Pembayaran Berhasil!</h3>
+        <p>Terima kasih. Pembayaran Anda untuk paket wisata telah kami terima secara langsung.</p>
+        
+        <div class="payment-receipt-card">
+          <div class="receipt-row">
+            <span class="label">Transaksi ID</span>
+            <span class="val" id="receiptTxId">TRV-982310239</span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Paket Wisata</span>
+            <span class="val" id="receiptDealTitle">Paradise Bali Tour 4D3N</span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Total Pembayaran</span>
+            <span class="val font-bold" id="receiptAmount">Rp 3.850.000</span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Status</span>
+            <span class="val status-tag success">TERVERIFIKASI</span>
+          </div>
+        </div>
+        
+        <p class="payment-success-footer">E-ticket digital dan detail keberangkatan telah dikirim ke alamat email Anda. Selamat berlibur!</p>
+        
+        <button type="button" class="btn-pay-close-success" id="btnExitSuccess">Kembali ke Beranda</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast"></div>

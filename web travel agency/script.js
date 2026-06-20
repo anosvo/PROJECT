@@ -15,11 +15,6 @@
   const path = window.location.pathname;
   const page = path.split('/').pop();
 
-  // Redirect to login if accessing index without login
-  if (!currentUser && (page === '' || page === 'index.html')) {
-    window.location.replace('login.html');
-  }
-
   // Redirect to index if accessing auth pages while already logged in
   if (currentUser && (page === 'login.html' || page === 'register.html')) {
     window.location.replace('index.html');
@@ -27,6 +22,93 @@
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Destinations Data
+  const destinations = [
+    {
+      id: 'bali-tour',
+      title: 'Paradise Bali Tour 4D3N',
+      location: 'Bali, Indonesia',
+      image: 'images/bali.png',
+      discount: '-30% OFF',
+      rating: 4.8,
+      reviews: 324,
+      originalPrice: 5500000,
+      currentPrice: 3850000,
+      budgetRange: '3-5'
+    },
+    {
+      id: 'raja-ampat-diving',
+      title: 'Raja Ampat Diving 5D4N',
+      location: 'Papua Barat, Indonesia',
+      image: 'images/raja-ampat.png',
+      discount: '-25% OFF',
+      rating: 4.9,
+      reviews: 189,
+      originalPrice: 12000000,
+      currentPrice: 9000000,
+      budgetRange: '5-10'
+    },
+    {
+      id: 'komodo-explorer',
+      title: 'Komodo Explorer 3D2N',
+      location: 'NTT, Indonesia',
+      image: 'images/komodo.png',
+      discount: '-20% OFF',
+      rating: 4.7,
+      reviews: 256,
+      originalPrice: 7500000,
+      currentPrice: 6000000,
+      budgetRange: '5-10'
+    },
+    {
+      id: 'labuan-bajo-adventure',
+      title: 'Labuan Bajo Adventure 4D3N',
+      location: 'Flores, Indonesia',
+      image: 'images/labuan-bajo.png',
+      discount: '-35% OFF',
+      rating: 4.9,
+      reviews: 412,
+      originalPrice: 8200000,
+      currentPrice: 5330000,
+      budgetRange: '5-10'
+    },
+    {
+      id: 'yogyakarta-cultural',
+      title: 'Borobudur Cultural Heritage 3D2N',
+      location: 'Yogyakarta, Indonesia',
+      image: 'images/hero.png',
+      discount: '-30% OFF',
+      rating: 4.8,
+      reviews: 154,
+      originalPrice: 3000000,
+      currentPrice: 2100000,
+      budgetRange: '1-3'
+    },
+    {
+      id: 'lombok-escape',
+      title: 'Gili Exotic Escape 3D2N',
+      location: 'Lombok, Indonesia',
+      image: 'images/bali.png',
+      discount: '-30% OFF',
+      rating: 4.7,
+      reviews: 98,
+      originalPrice: 4500000,
+      currentPrice: 3150000,
+      budgetRange: '3-5'
+    },
+    {
+      id: 'raja-ampat-luxury',
+      title: 'Raja Ampat Luxury Cruising 7D6N',
+      location: 'Papua Barat, Indonesia',
+      image: 'images/raja-ampat.png',
+      discount: '-25% OFF',
+      rating: 5.0,
+      reviews: 64,
+      originalPrice: 20000000,
+      currentPrice: 15000000,
+      budgetRange: '10+'
+    }
+  ];
   // Initialize users if not exists
   if (!localStorage.getItem('travelin_users')) {
     const initialUsers = [{
@@ -171,6 +253,162 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ============================
+  // Formatting & Dynamic Rendering Helpers
+  // ============================
+  function formatRupiah(num) {
+    return 'Rp ' + num.toLocaleString('id-ID');
+  }
+
+  function generateStars(rating) {
+    let starsHtml = '';
+    const fullStars = Math.floor(rating);
+    const hasHalf = rating % 1 !== 0;
+    
+    for (let i = 0; i < 5; i++) {
+      if (i < fullStars) {
+        starsHtml += '<i class="fas fa-star"></i>';
+      } else if (i === fullStars && hasHalf) {
+        starsHtml += '<i class="fas fa-star-half-alt"></i>';
+      } else {
+        starsHtml += '<i class="far fa-star"></i>';
+      }
+    }
+    return starsHtml;
+  }
+
+  const dealsGrid = document.getElementById('dealsGrid');
+
+  function renderDeals(data) {
+    if (!dealsGrid) return;
+    dealsGrid.innerHTML = '';
+
+    if (data.length === 0) {
+      dealsGrid.innerHTML = `
+        <div class="no-results reveal visible">
+          <i class="fas fa-search-minus"></i>
+          <h3>Destinasi Tidak Ditemukan</h3>
+          <p>Maaf, tidak ada paket wisata yang cocok dengan kriteria pencarian Anda. Coba cari destinasi atau rentang budget lain!</p>
+        </div>
+      `;
+      return;
+    }
+
+    data.forEach(deal => {
+      const card = document.createElement('div');
+      card.className = 'deal-card reveal visible';
+      card.innerHTML = `
+        <div class="deal-card-image">
+          <img src="${deal.image}" alt="${deal.title}" loading="lazy">
+          <span class="deal-badge">${deal.discount}</span>
+          <button class="deal-wishlist" aria-label="Add to wishlist" data-id="${deal.id}"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="deal-card-body">
+          <div class="deal-location">
+            <i class="fas fa-map-marker-alt"></i> ${deal.location}
+          </div>
+          <h3 class="deal-title">${deal.title}</h3>
+          <div class="deal-rating">
+            <div class="stars">
+              ${generateStars(deal.rating)}
+            </div>
+            <span class="rating-score">${deal.rating}</span>
+            <span class="rating-count">(${deal.reviews} ulasan)</span>
+          </div>
+          <div class="deal-footer">
+            <div class="deal-price">
+              <span class="price-original">${formatRupiah(deal.originalPrice)}</span>
+              <span class="price-current">${formatRupiah(deal.currentPrice)} <span>/orang</span></span>
+            </div>
+            <a href="#" class="btn-detail" data-id="${deal.id}">
+              Lihat Detail <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      `;
+      dealsGrid.appendChild(card);
+    });
+  }
+
+  function renderSkeletons(count = 4) {
+    if (!dealsGrid) return;
+    dealsGrid.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const skeleton = document.createElement('div');
+      skeleton.className = 'deal-card skeleton';
+      skeleton.innerHTML = `
+        <div class="skeleton-image"></div>
+        <div class="deal-card-body">
+          <div class="skeleton-text skeleton-location"></div>
+          <div class="skeleton-text skeleton-title"></div>
+          <div class="skeleton-text skeleton-rating"></div>
+          <div class="deal-footer">
+            <div class="skeleton-text skeleton-price"></div>
+            <div class="skeleton-btn"></div>
+          </div>
+        </div>
+      `;
+      dealsGrid.appendChild(skeleton);
+    }
+  }
+
+  // Initial Load Render
+  renderDeals(destinations.slice(0, 4));
+
+  // Event Delegation for Deals Grid
+  if (dealsGrid) {
+    dealsGrid.addEventListener('click', (e) => {
+      // Click on Booking Button
+      const btnDetail = e.target.closest('.btn-detail');
+      if (btnDetail) {
+        e.preventDefault();
+        const dealId = btnDetail.getAttribute('data-id');
+        const deal = destinations.find(d => d.id === dealId);
+        if (deal) {
+          handleBooking(deal);
+        }
+        return;
+      }
+
+      // Click on Wishlist Button
+      const btnWishlist = e.target.closest('.deal-wishlist');
+      if (btnWishlist) {
+        e.preventDefault();
+        const icon = btnWishlist.querySelector('i');
+        if (icon.classList.contains('far')) {
+          icon.classList.remove('far');
+          icon.classList.add('fas');
+          btnWishlist.style.background = 'var(--color-error)';
+          btnWishlist.style.color = 'var(--color-white)';
+          showToast('Ditambahkan ke wishlist ❤️', 'success');
+        } else {
+          icon.classList.remove('fas');
+          icon.classList.add('far');
+          btnWishlist.style.background = 'rgba(255, 255, 255, 0.9)';
+          btnWishlist.style.color = 'var(--color-gray-400)';
+          showToast('Dihapus dari wishlist', 'info');
+        }
+        return;
+      }
+    });
+  }
+
+  // Temporary booking handler (will be expanded in modal task)
+  function handleBooking(deal) {
+    const currentUser = localStorage.getItem('travelin_currentUser');
+    if (!currentUser) {
+      showToast('Silakan login terlebih dahulu untuk melakukan pemesanan!', 'error');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 1500);
+      return;
+    }
+    showToast(`Membuka simulasi pembayaran untuk ${deal.title}...`, 'success');
+    if (typeof openPaymentModal === 'function') {
+      openPaymentModal(deal);
+    }
+  }
+
+  // ============================
   // Section 2: Hero Search Widget
   // ============================
   const searchForm = document.getElementById('searchForm');
@@ -180,27 +418,47 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
 
       const destination = document.getElementById('destination').value.trim();
-      const departDate = document.getElementById('departDate').value;
       const budget = document.getElementById('budget').value;
 
-      if (!destination) {
-        showToast('Silakan masukkan destinasi tujuan Anda!', 'error');
-        document.getElementById('destination').focus();
-        return;
+      // Show skeleton state
+      renderSkeletons(4);
+
+      // Scroll to deals section smoothly
+      const dealsSection = document.getElementById('deals');
+      if (dealsSection) {
+        const offsetTop = dealsSection.offsetTop - 80;
+        window.scrollTo({
+          top: offsetTop,
+          behavior: 'smooth'
+        });
       }
 
-      showToast(`Mencari paket wisata ke "${destination}"...`, 'info');
-
-      // Simulate search with animation
       const btnSearch = document.getElementById('btnSearch');
+      const originalText = btnSearch.innerHTML;
       btnSearch.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mencari...';
       btnSearch.disabled = true;
 
       setTimeout(() => {
-        btnSearch.innerHTML = '<i class="fas fa-search"></i> Cari';
+        // Filter destinations
+        const filtered = destinations.filter(deal => {
+          const matchesDest = !destination || 
+            deal.title.toLowerCase().includes(destination.toLowerCase()) || 
+            deal.location.toLowerCase().includes(destination.toLowerCase());
+          const matchesBudget = !budget || deal.budgetRange === budget;
+          return matchesDest && matchesBudget;
+        });
+
+        renderDeals(filtered);
+
+        btnSearch.innerHTML = originalText;
         btnSearch.disabled = false;
-        showToast(`Ditemukan 12 paket wisata ke ${destination}!`, 'success');
-      }, 2000);
+        
+        if (filtered.length > 0) {
+          showToast(`Ditemukan ${filtered.length} paket wisata yang cocok!`, 'success');
+        } else {
+          showToast('Tidak ada paket wisata yang cocok.', 'error');
+        }
+      }, 1200);
     });
   }
 
@@ -278,28 +536,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ============================
-  // Section 3: Wishlist Toggle
+  // Section 3: Wishlist Toggle (Delegated to Deals Grid delegation handler)
   // ============================
-  const wishlistButtons = document.querySelectorAll('.deal-wishlist');
-
-  wishlistButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const icon = btn.querySelector('i');
-      if (icon.classList.contains('far')) {
-        icon.classList.remove('far');
-        icon.classList.add('fas');
-        btn.style.background = 'var(--color-error)';
-        btn.style.color = 'var(--color-white)';
-        showToast('Ditambahkan ke wishlist ❤️', 'success');
-      } else {
-        icon.classList.remove('fas');
-        icon.classList.add('far');
-        btn.style.background = 'rgba(255, 255, 255, 0.9)';
-        btn.style.color = 'var(--color-gray-400)';
-        showToast('Dihapus dari wishlist', 'info');
-      }
-    });
-  });
 
   // ============================
   // Section 5: Testimonial Slider
@@ -704,25 +942,188 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ============================
-  // Deal Detail Buttons
+  // Deal Detail Buttons (Delegated to Deals Grid delegation handler)
   // ============================
-  const detailButtons = document.querySelectorAll('.btn-detail');
-  detailButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      showToast('Halaman detail paket sedang dalam pengembangan.', 'info');
+
+  // ============================
+  // Hero Carousel Engine
+  // ============================
+  const slides = document.querySelectorAll('.carousel-slide');
+  const heroDots = document.querySelectorAll('#heroCarouselDots .carousel-dot');
+  let currentHeroSlide = 0;
+  let heroCarouselInterval;
+
+  function showHeroSlide(index) {
+    if (slides.length === 0) return;
+    slides.forEach(slide => slide.classList.remove('active'));
+    heroDots.forEach(dot => dot.classList.remove('active'));
+
+    slides[index].classList.add('active');
+    if (heroDots[index]) heroDots[index].classList.add('active');
+    currentHeroSlide = index;
+  }
+
+  function nextHeroSlide() {
+    let next = (currentHeroSlide + 1) % slides.length;
+    showHeroSlide(next);
+  }
+
+  function startHeroCarousel() {
+    heroCarouselInterval = setInterval(nextHeroSlide, 5000);
+  }
+
+  function stopHeroCarousel() {
+    clearInterval(heroCarouselInterval);
+  }
+
+  if (slides.length > 0 && heroDots.length > 0) {
+    heroDots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        stopHeroCarousel();
+        showHeroSlide(index);
+        startHeroCarousel();
+      });
     });
-  });
+
+    startHeroCarousel();
+  }
 
   // ============================
   // Parallax Hero Effect
   // ============================
-  const heroBg = document.querySelector('.hero-bg img');
-  if (heroBg) {
+  const slideImages = document.querySelectorAll('.carousel-slide img');
+  if (slideImages.length > 0) {
     window.addEventListener('scroll', () => {
       const scrolled = window.scrollY;
       if (scrolled < window.innerHeight) {
-        heroBg.style.transform = `translateY(${scrolled * 0.3}px) scale(1.1)`;
+        slideImages.forEach(img => {
+          img.style.transform = `translateY(${scrolled * 0.3}px) scale(1.1)`;
+        });
+      }
+    });
+  }
+
+  // ============================
+  // QRIS Payment Modal Engine
+  // ============================
+  const paymentModalOverlay = document.getElementById('paymentModalOverlay');
+  const btnClosePaymentModal = document.getElementById('btnClosePaymentModal');
+  const paymentScreenPending = document.getElementById('paymentScreenPending');
+  const paymentScreenSuccess = document.getElementById('paymentScreenSuccess');
+  const paymentDealTitle = document.getElementById('paymentDealTitle');
+  const paymentDealPrice = document.getElementById('paymentDealPrice');
+  const paymentQrImage = document.getElementById('paymentQrImage');
+  const paymentTimerCountdown = document.getElementById('paymentTimerCountdown');
+  const btnConfirmPayment = document.getElementById('btnConfirmPayment');
+  const btnCancelPayment = document.getElementById('btnCancelPayment');
+  const btnExitSuccess = document.getElementById('btnExitSuccess');
+
+  const receiptTxId = document.getElementById('receiptTxId');
+  const receiptDealTitle = document.getElementById('receiptDealTitle');
+  const receiptAmount = document.getElementById('receiptAmount');
+
+  let paymentTimerInterval;
+
+  function openPaymentModal(deal) {
+    if (!paymentModalOverlay) return;
+
+    // Set content
+    if (paymentDealTitle) paymentDealTitle.textContent = deal.title;
+    if (paymentDealPrice) paymentDealPrice.textContent = formatRupiah(deal.currentPrice);
+    
+    // Set QR code dynamic URL using qrserver API
+    if (paymentQrImage) {
+      paymentQrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=1a1a2e&data=TRAVELIN-PAYMENT-${deal.id}-${deal.currentPrice}`;
+    }
+
+    // Toggle screen
+    if (paymentScreenPending) paymentScreenPending.classList.add('active');
+    if (paymentScreenSuccess) paymentScreenSuccess.classList.remove('active');
+
+    // Reset and Start Timer (15 minutes)
+    startPaymentTimer(900);
+
+    // Show modal
+    paymentModalOverlay.classList.add('show');
+  }
+
+  function closePaymentModal() {
+    if (!paymentModalOverlay) return;
+    clearInterval(paymentTimerInterval);
+    paymentModalOverlay.classList.remove('show');
+  }
+
+  function startPaymentTimer(duration) {
+    clearInterval(paymentTimerInterval);
+    let timeRemaining = duration;
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeRemaining / 60);
+      const seconds = timeRemaining % 60;
+      if (paymentTimerCountdown) {
+        paymentTimerCountdown.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      }
+
+      if (timeRemaining <= 0) {
+        clearInterval(paymentTimerInterval);
+        showToast('Waktu pembayaran habis. Transaksi dibatalkan.', 'error');
+        closePaymentModal();
+      } else {
+        timeRemaining--;
+      }
+    }
+
+    updateTimerDisplay();
+    paymentTimerInterval = setInterval(updateTimerDisplay, 1000);
+  }
+
+  function simulatePaymentSuccess() {
+    clearInterval(paymentTimerInterval);
+
+    // Get current deal title & price
+    const dealTitle = paymentDealTitle ? paymentDealTitle.textContent : 'Paket Wisata';
+    const dealPrice = paymentDealPrice ? paymentDealPrice.textContent : 'Rp 0';
+
+    // Generate random transaction ID
+    const randomTxId = 'TRV-' + Math.floor(100000000 + Math.random() * 900000000);
+
+    // Set receipt data
+    if (receiptTxId) receiptTxId.textContent = randomTxId;
+    if (receiptDealTitle) receiptDealTitle.textContent = dealTitle;
+    if (receiptAmount) receiptAmount.textContent = dealPrice;
+
+    // Toggle screens
+    if (paymentScreenPending) paymentScreenPending.classList.remove('active');
+    if (paymentScreenSuccess) paymentScreenSuccess.classList.add('active');
+
+    showToast('Pembayaran berhasil diverifikasi! 🎉', 'success');
+  }
+
+  // Event Listeners for Modal
+  if (btnClosePaymentModal) {
+    btnClosePaymentModal.addEventListener('click', closePaymentModal);
+  }
+
+  if (btnCancelPayment) {
+    btnCancelPayment.addEventListener('click', () => {
+      closePaymentModal();
+      showToast('Transaksi dibatalkan oleh pengguna.', 'info');
+    });
+  }
+
+  if (btnConfirmPayment) {
+    btnConfirmPayment.addEventListener('click', simulatePaymentSuccess);
+  }
+
+  if (btnExitSuccess) {
+    btnExitSuccess.addEventListener('click', closePaymentModal);
+  }
+
+  // Close modal when clicking outside the card container
+  if (paymentModalOverlay) {
+    paymentModalOverlay.addEventListener('click', (e) => {
+      if (e.target === paymentModalOverlay) {
+        closePaymentModal();
       }
     });
   }
