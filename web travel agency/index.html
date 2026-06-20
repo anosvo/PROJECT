@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="TRAVELIN - Platform travel agency premium Indonesia. Temukan paket wisata terbaik dengan harga terjangkau ke destinasi impian Anda.">
+  <title>TRAVELIN — Jelajahi Dunia Bersama Kami</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- ========== Section 1: Header / Navigation Bar ========== -->
+  <header class="header" id="header">
+    <div class="container">
+      <!-- Logo -->
+      <a href="index.html" class="logo" id="logo">
+        <div class="logo-icon">
+          <i class="fas fa-paper-plane"></i>
+        </div>
+        TRAVELIN
+      </a>
+
+      <!-- Navigation Menu -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+        <a href="#deals" class="nav-link" data-section="deals">Tour Packages</a>
+        <a href="#deals" class="nav-link" data-section="features">Promo</a>
+        <a href="#testimonials" class="nav-link" data-section="testimonials">Testimonials</a>
+        <a href="#features" class="nav-link" data-section="footer">About Us</a>
+
+        <!-- Mobile Auth Buttons -->
+        <div class="nav-auth-mobile" id="authButtons">
+          <a href="login.html" class="btn-login">Login</a>
+          <a href="register.html" class="btn-register">Register</a>
+        </div>
+
+        <!-- Logged In User Profile -->
+        <div class="nav-auth-mobile" id="userProfile" style="display: none; align-items: center; gap: 15px;">
+          <span id="userNameDisplay" style="font-weight: 600; color: var(--color-primary);"></span>
+          <button id="btnLogout" class="btn-login"
+            style="cursor: pointer; border: none; font-family: inherit;">Logout</button>
+        </div>
+      </nav>
+
+
+
+      <!-- Mobile Menu Toggle -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== Section 2: Hero Section & Search Widget ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="images/hero.png" alt="Beautiful tropical beach destination" loading="eager">
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Platform Travel Terpercaya #1 di Indonesia
+      </div>
+
+      <h1 class="hero-title">
+        Jelajahi Keindahan<br>
+        <span class="highlight">Nusantara</span> Bersama Kami
+      </h1>
+
+      <p class="hero-description">
+        Temukan pengalaman perjalanan tak terlupakan dengan paket wisata premium.
+        Harga terbaik, layanan terpercaya, destinasi menakjubkan.
+      </p>
+
+      <!-- Floating Search Widget -->
+      <div class="search-widget" id="searchWidget">
+        <form class="search-form" id="searchForm">
+          <div class="search-field">
+            <label for="destination">Destinasi</label>
+            <div class="input-wrapper">
+              <i class="fas fa-map-marker-alt"></i>
+              <input type="text" id="destination" placeholder="Mau ke mana?" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="search-field">
+            <label for="departDate">Tanggal Keberangkatan</label>
+            <div class="input-wrapper">
+              <i class="fas fa-calendar-alt"></i>
+              <input type="date" id="departDate">
+            </div>
+          </div>
+
+          <div class="search-field">
+            <label for="budget">Rentang Budget</label>
+            <div class="input-wrapper">
+              <i class="fas fa-wallet"></i>
+              <select id="budget">
+                <option value="">Pilih Budget</option>
+                <option value="1-3">Rp 1 - 3 Juta</option>
+                <option value="3-5">Rp 3 - 5 Juta</option>
+                <option value="5-10">Rp 5 - 10 Juta</option>
+                <option value="10+">Rp 10 Juta+</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-search" id="btnSearch">
+            <i class="fas fa-search"></i>
+            Cari
+          </button>
+        </form>
+      </div>
+
+      <!-- Hero Stats -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number" data-target="1500">0</div>
+          <div class="stat-label">Destinasi Wisata</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="25000">0</div>
+          <div class="stat-label">Pelanggan Puas</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="350">0</div>
+          <div class="stat-label">Mitra Hotel</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Section 3: Flash Sale / Hot Deals ========== -->
+  <section class="deals" id="deals">
+    <div class="container">
+      <div class="deals-header">
+        <div>
+          <span class="section-label">Flash Sale</span>
+          <h2 class="section-title">Hot Deals Minggu Ini</h2>
+          <p class="section-subtitle">Paket wisata terlaris dengan penawaran harga spesial. Jangan sampai kehabisan!</p>
+        </div>
+        <div class="deals-timer">
+          <span class="timer-label">Berakhir dalam:</span>
+          <div class="timer-digits" id="countdownTimer">
+            <div class="timer-block">
+              <div class="number" id="timerHours">12</div>
+              <div class="unit">Jam</div>
+            </div>
+            <div class="timer-block">
+              <div class="number" id="timerMinutes">45</div>
+              <div class="unit">Menit</div>
+            </div>
+            <div class="timer-block">
+              <div class="number" id="timerSeconds">30</div>
+              <div class="unit">Detik</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal Cards -->
+      <div class="deals-grid" id="dealsGrid">
+        <!-- Card 1: Bali -->
+        <div class="deal-card reveal">
+          <div class="deal-card-image">
+            <img src="images/bali.png" alt="Paket wisata Bali" loading="lazy">
+            <span class="deal-badge">-30% OFF</span>
+            <button class="deal-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+          </div>
+          <div class="deal-card-body">
+            <div class="deal-location">
+              <i class="fas fa-map-marker-alt"></i> Bali, Indonesia
+            </div>
+            <h3 class="deal-title">Paradise Bali Tour 4D3N</h3>
+            <div class="deal-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="rating-score">4.8</span>
+              <span class="rating-count">(324 ulasan)</span>
+            </div>
+            <div class="deal-footer">
+              <div class="deal-price">
+                <span class="price-original">Rp 5.500.000</span>
+                <span class="price-current">Rp 3.850.000 <span>/orang</span></span>
+              </div>
+              <a href="#" class="btn-detail" id="btnDetailBali">
+                Lihat Detail <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Raja Ampat -->
+        <div class="deal-card reveal">
+          <div class="deal-card-image">
+            <img src="images/raja-ampat.png" alt="Paket wisata Raja Ampat" loading="lazy">
+            <span class="deal-badge">-25% OFF</span>
+            <button class="deal-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+          </div>
+          <div class="deal-card-body">
+            <div class="deal-location">
+              <i class="fas fa-map-marker-alt"></i> Papua Barat, Indonesia
+            </div>
+            <h3 class="deal-title">Raja Ampat Diving 5D4N</h3>
+            <div class="deal-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="rating-score">4.9</span>
+              <span class="rating-count">(189 ulasan)</span>
+            </div>
+            <div class="deal-footer">
+              <div class="deal-price">
+                <span class="price-original">Rp 12.000.000</span>
+                <span class="price-current">Rp 9.000.000 <span>/orang</span></span>
+              </div>
+              <a href="#" class="btn-detail" id="btnDetailRajaAmpat">
+                Lihat Detail <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Komodo -->
+        <div class="deal-card reveal">
+          <div class="deal-card-image">
+            <img src="images/komodo.png" alt="Paket wisata Komodo" loading="lazy">
+            <span class="deal-badge">-20% OFF</span>
+            <button class="deal-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+          </div>
+          <div class="deal-card-body">
+            <div class="deal-location">
+              <i class="fas fa-map-marker-alt"></i> NTT, Indonesia
+            </div>
+            <h3 class="deal-title">Komodo Explorer 3D2N</h3>
+            <div class="deal-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+              <span class="rating-score">4.7</span>
+              <span class="rating-count">(256 ulasan)</span>
+            </div>
+            <div class="deal-footer">
+              <div class="deal-price">
+                <span class="price-original">Rp 7.500.000</span>
+                <span class="price-current">Rp 6.000.000 <span>/orang</span></span>
+              </div>
+              <a href="#" class="btn-detail" id="btnDetailKomodo">
+                Lihat Detail <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Labuan Bajo -->
+        <div class="deal-card reveal">
+          <div class="deal-card-image">
+            <img src="images/labuan-bajo.png" alt="Paket wisata Labuan Bajo" loading="lazy">
+            <span class="deal-badge">-35% OFF</span>
+            <button class="deal-wishlist" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+          </div>
+          <div class="deal-card-body">
+            <div class="deal-location">
+              <i class="fas fa-map-marker-alt"></i> Flores, Indonesia
+            </div>
+            <h3 class="deal-title">Labuan Bajo Adventure 4D3N</h3>
+            <div class="deal-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="rating-score">4.9</span>
+              <span class="rating-count">(412 ulasan)</span>
+            </div>
+            <div class="deal-footer">
+              <div class="deal-price">
+                <span class="price-original">Rp 8.200.000</span>
+                <span class="price-current">Rp 5.330.000 <span>/orang</span></span>
+              </div>
+              <a href="#" class="btn-detail" id="btnDetailLabuanBajo">
+                Lihat Detail <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Section 4: Why Choose Us ========== -->
+  <section class="features" id="features">
+    <div class="container text-center">
+      <span class="section-label">Kenapa Kami</span>
+      <h2 class="section-title">Mengapa Memilih TRAVELIN?</h2>
+      <p class="section-subtitle">Kami berkomitmen memberikan pengalaman perjalanan terbaik dengan layanan premium dan
+        harga transparan.</p>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <i class="fas fa-tags"></i>
+          </div>
+          <h3 class="feature-title">Best Price Guarantee</h3>
+          <p class="feature-desc">Dapatkan harga terbaik dan kompetitif untuk setiap paket wisata. Kami jamin Anda tidak
+            akan menemukan harga lebih murah di tempat lain.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h3 class="feature-title">24/7 Verified Support</h3>
+          <p class="feature-desc">Tim customer service kami siap membantu Anda kapan saja, 24 jam sehari, 7 hari
+            seminggu. Setiap agen telah terverifikasi dan bersertifikat.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3 class="feature-title">Secure Payment</h3>
+          <p class="feature-desc">Transaksi Anda dilindungi dengan enkripsi tingkat bank. Kami mendukung berbagai metode
+            pembayaran yang aman dan terpercaya.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Section 5: Customer Testimonials ========== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container text-center">
+      <span class="section-label">Testimoni</span>
+      <h2 class="section-title">Apa Kata Mereka?</h2>
+      <p class="section-subtitle">Ribuan pelanggan puas telah mempercayakan perjalanan wisata mereka kepada TRAVELIN.
+      </p>
+
+      <div class="testimonial-slider" id="testimonialSlider">
+        <div class="testimonial-track" id="testimonialTrack">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">Pengalaman liburan ke Bali bersama TRAVELIN sangat luar biasa! Semua sudah
+              diatur dengan sangat baik, dari hotel hingga destinasi. Pasti akan pakai lagi!</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"
+                style="background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.25rem;">
+                A</div>
+              <div>
+                <div class="testimonial-name">Anisa Rahmawati</div>
+                <div class="testimonial-role">Travel Enthusiast</div>
+                <div class="testimonial-stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">Harga yang ditawarkan sangat kompetitif dan transparan. Tidak ada biaya
+              tersembunyi. Tim support juga sangat responsif membantu saat saya butuh perubahan jadwal.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"
+                style="background: linear-gradient(135deg, #f093fb, #f5576c); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.25rem;">
+                B</div>
+              <div>
+                <div class="testimonial-name">Budi Santoso</div>
+                <div class="testimonial-role">Fotografer Profesional</div>
+                <div class="testimonial-stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">Raja Ampat trip-nya amazing! Guide-nya sangat berpengalaman, dan pemandangan
+              bawah lautnya memukau. TRAVELIN adalah platform travel terbaik yang pernah saya coba.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"
+                style="background: linear-gradient(135deg, #4facfe, #00f2fe); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.25rem;">
+                C</div>
+              <div>
+                <div class="testimonial-name">Clara Wijaya</div>
+                <div class="testimonial-role">Content Creator</div>
+                <div class="testimonial-stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">Saya sangat puas dengan layanan TRAVELIN. Booking mudah, konfirmasi cepat, dan
+              harga flashsale-nya benar-benar murah. Recommended banget!</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"
+                style="background: linear-gradient(135deg, #43e97b, #38f9d7); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.25rem;">
+                D</div>
+              <div>
+                <div class="testimonial-name">Dimas Prasetyo</div>
+                <div class="testimonial-role">Bisnis Owner</div>
+                <div class="testimonial-stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 5 -->
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">Family trip ke Komodo berjalan lancar tanpa masalah berkat tim TRAVELIN.
+              Anak-anak sangat senang, hotel dan makanannya berkualitas. Terima kasih TRAVELIN!</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"
+                style="background: linear-gradient(135deg, #fa709a, #fee140); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.25rem;">
+                E</div>
+              <div>
+                <div class="testimonial-name">Eka Putri</div>
+                <div class="testimonial-role">Ibu Rumah Tangga</div>
+                <div class="testimonial-stars">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="slider-controls">
+        <button class="slider-btn" id="sliderPrev" aria-label="Previous testimonial">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="slider-dots" id="sliderDots">
+          <div class="slider-dot active" data-index="0"></div>
+          <div class="slider-dot" data-index="1"></div>
+          <div class="slider-dot" data-index="2"></div>
+        </div>
+        <button class="slider-btn" id="sliderNext" aria-label="Next testimonial">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Section 6: Footer ========== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <i class="fas fa-paper-plane"></i>
+            </div>
+            TRAVELIN
+          </a>
+          <p>Platform travel agency premium Indonesia yang menghubungkan Anda dengan pengalaman perjalanan tak
+            terlupakan ke berbagai destinasi menakjubkan.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="#hero">Home</a>
+            <a href="#deals">Tour Packages</a>
+            <a href="#features">Promo</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#footer">About Us</a>
+          </div>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-column">
+          <h4>Support</h4>
+          <div class="footer-links">
+            <a href="#">FAQ</a>
+            <a href="#">Kebijakan Privasi</a>
+            <a href="#">Syarat & Ketentuan</a>
+            <a href="#">Pusat Bantuan</a>
+            <a href="#">Hubungi Kami</a>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-column">
+          <h4>Newsletter</h4>
+          <p style="font-size: 0.875rem; margin-bottom: 1rem;">Dapatkan info promo dan penawaran eksklusif langsung ke
+            inbox Anda.</p>
+          <div class="newsletter-form">
+            <div class="newsletter-input-group">
+              <input type="email" id="newsletterEmail" placeholder="Email Anda...">
+              <button type="button" id="btnNewsletter">Subscribe</button>
+            </div>
+          </div>
+          <div style="margin-top: 1.5rem;">
+            <p style="font-size: 0.75rem; opacity: 0.5;">Kantor Pusat:</p>
+            <p style="font-size: 0.8rem; margin-top: 0.25rem;">Jl. Sudirman No. 123, Jakarta Selatan 12190</p>
+            <p style="font-size: 0.8rem; margin-top: 0.5rem;"><i class="fas fa-phone"
+                style="margin-right: 0.5rem;"></i>+62 21 5555 1234</p>
+            <p style="font-size: 0.8rem; margin-top: 0.25rem;"><i class="fas fa-envelope"
+                style="margin-right: 0.5rem;"></i>hello@travelin.id</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 TRAVELIN. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login ke akun TRAVELIN Anda. Akses paket wisata premium dan kelola perjalanan Anda.">
+  <title>Login — TRAVELIN</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <div class="login-page">
+    <!-- Left Visual Panel -->
+    <div class="login-visual">
+      <img src="images/bali.png" alt="Beautiful travel destination" loading="eager">
+      <div class="login-visual-overlay">
+        <div class="login-visual-content">
+          <h2>Selamat Datang<br>Kembali di TRAVELIN</h2>
+          <p>Akses ribuan paket wisata premium, penawaran eksklusif, dan kelola seluruh perjalanan impian Anda dalam satu platform.</p>
+
+          <div class="login-visual-features">
+            <div class="feature">
+              <i class="fas fa-check"></i>
+              <span>Akses ke 1500+ destinasi wisata</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-check"></i>
+              <span>Diskon eksklusif untuk member</span>
+            </div>
+            <div class="feature">
+              <i class="fas fa-check"></i>
+              <span>Riwayat booking & e-ticket digital</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="login-form-section">
+      <div class="login-form-container">
+        <!-- Logo -->
+        <a href="index.html" class="logo" id="loginLogo">
+          <div class="logo-icon">
+            <i class="fas fa-paper-plane"></i>
+          </div>
+          TRAVELIN
+        </a>
+
+        <!-- Form Header -->
+        <div class="login-form-header">
+          <h1>Masuk ke Akun</h1>
+          <p>Silakan masukkan kredensial Anda untuk melanjutkan.</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="form-input-wrapper" id="emailWrapper">
+              <i class="fas fa-envelope"></i>
+              <input
+                type="email"
+                id="loginEmail"
+                placeholder="Masukkan alamat email aktif Anda"
+                required
+                autocomplete="email"
+              >
+            </div>
+            <div class="form-error" id="emailError">
+              <i class="fas fa-exclamation-circle"></i>
+              <span>Format email tidak valid. Harap gunakan format yang benar.</span>
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="form-input-wrapper" id="passwordWrapper">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Masukkan password Anda"
+                required
+                autocomplete="current-password"
+              >
+              <button type="button" class="toggle-password" id="togglePassword" aria-label="Toggle password visibility">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="form-error" id="passwordError">
+              <i class="fas fa-exclamation-circle"></i>
+              <span>Password wajib diisi.</span>
+            </div>
+          </div>
+
+          <!-- Options Row -->
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" id="rememberMe">
+              Ingat saya
+            </label>
+            <a href="#" class="forgot-password" id="forgotPasswordLink">Lupa Password?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit" id="btnSubmitLogin">
+            <span class="btn-text">Masuk ke Akun</span>
+            <div class="spinner"></div>
+          </button>
+        </form>
+
+        <!-- Register Link -->
+        <div class="login-register">
+          Belum punya akun TRAVELIN? <a href="register.html">Daftar Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
